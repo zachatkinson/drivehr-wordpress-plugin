@@ -1,0 +1,109 @@
+# Dependabot configuration
+#
+# Security updates: enabled in repository settings (Dependabot alerts +
+# security updates). They are raised as soon as an advisory is published,
+# grouped into one PR per ecosystem, and are NOT delayed by `cooldown`.
+#
+# Version updates: grouped so routine bumps arrive as one PR per ecosystem;
+# major bumps get their own PRs because they can break the build. A cooldown
+# holds back brand-new releases for a few days, which limits exposure to
+# compromised or quickly-yanked publishes.
+#
+# npm and Composer here are build and lint tooling only. The @wordpress/*
+# packages are externals that WordPress itself provides at runtime, so only
+# the compiled blocks/*/build output ships in the plugin zip. That makes
+# monthly version updates enough; security updates still arrive immediately.
+#
+# Reviewers come from .github/CODEOWNERS (the `reviewers` option is retired).
+
+version: 2
+
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/drivehr-webhook'
+    schedule:
+      interval: 'monthly'
+      time: '09:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
+    assignees:
+      - 'zachatkinson'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+      semver-patch-days: 3
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      wordpress-packages:
+        applies-to: version-updates
+        patterns:
+          - '@wordpress/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  - package-ecosystem: 'composer'
+    directory: '/drivehr-webhook'
+    schedule:
+      interval: 'monthly'
+      time: '09:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
+    assignees:
+      - 'zachatkinson'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      composer-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      composer-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
+      - 'github-actions'
+    assignees:
+      - 'zachatkinson'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    cooldown:
+      default-days: 7
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+      actions-all:
+        applies-to: version-updates
+        patterns:
+          - '*'
