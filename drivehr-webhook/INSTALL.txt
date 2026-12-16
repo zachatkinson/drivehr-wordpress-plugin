@@ -1,4 +1,4 @@
-DRIVEHR JOB SYNC v2.3.0
+DRIVEHR JOB SYNC v2.3.1
 ==========================================
 
 As of v2.2.0 the primary sync mechanism is PULL-BASED: WordPress fetches

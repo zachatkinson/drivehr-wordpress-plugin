@@ -4,7 +4,7 @@ Tags: jobs, webhook, drivehr, sync, employment, careers, netlify
 Requires at least: 5.0
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -159,6 +159,9 @@ Enable WP_DEBUG and WP_DEBUG_LOG in wp-config.php to see detailed webhook proces
 4. Job taxonomies for organization (departments, locations, types)
 
 == Changelog ==
+
+= 2.3.1 =
+* **FIX**: Release package now includes the block editor scripts (blocks/*/build) and shared block components. The 2.3.0 package shipped without them, so the editor reported that the site does not support the drivehr/job-list block. Front-end rendering was unaffected. No code changes.
 
 = 2.3.0 =
 * **SECURITY**: Webhook signature now covers the timestamp (X-Webhook-Signature-V2 = HMAC over "{timestamp}.{body}"); the 5-minute window is enforced and each signature is accepted once. Requires the matching scraper release, which sends both legacy and V2 headers.
